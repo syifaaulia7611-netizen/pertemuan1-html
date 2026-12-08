@@ -7,7 +7,7 @@ console.log("JavaScript Poliban digiCraft studio siap digunakan.");
 function pesanpaket(namapaket, harga) {
     let konfimasi = confirm(
         "Anda memilih paket: " + namapaket + " (" + harga + ")\n" +
-        "Apakah anda memilih ignin melanjutkan ke halaman formulir kontrak?"
+        "Apakah anda memilih ingin melanjutkan ke halaman formulir kontrak?"
     );
 
     if(konfimasi){
@@ -19,20 +19,21 @@ function pesanpaket(namapaket, harga) {
 //2. Fungsi Simulasi Hitung Eastimasi Biaya 
 function hitungEstimasi() {
     let paketselect = document.getElementById("pilihan-paket");
-    let addonSelect = document.getElementById("Layanan-tamabahan");
-    let hasilText   = document.getElementById("Hasil-Esteminasi");
+    let addonSelect = document.getElementById("layanan-tambahan");
+    let hasilText = document.getElementById("hasil-estimasi");
     
     //Validasi Pemilihan paket dasar
-    if(!paketselect.value){
-        alert("Peringatan: Silahkan pilih salah satu paket layanan terlebih dahulu");
-    }
+  if (!paketselect.value) {
+    alert("Silakan pilih paket terlebih dahulu!");
+    return;
+}
 
     let hargaDasar     = parseInt(paketselect.value);
-    let BiayaTambahan  = parseInt(addonSelect.value);
-    let total = hargaDasar + BiayaTambahan;
+    let biayaTambahan  = parseInt(addonSelect.value);
+    let total = hargaDasar + biayaTambahan;
 
     //Tampilan hasil  ke DOM dengan format rupiah
-    hasilText.innerText = "Rp "+ total.toLocaleString(id-ID);
+    hasilText.innerText = "Rp " + total.toLocaleString("id-ID");
     hasilText.style.color = "#008080"; // akses warna teal poliban
 
 }
@@ -41,16 +42,19 @@ function hitungEstimasi() {
 /* B. LOGIKA UNTUK HALAMAN KONTAK (kontak.html) */
 
 //Hitunglah indeks untuk penomoran field dinamis
+let jumlahLink = 1;
+
+// fungsi
 function tambahInputLink(){
     jumlahLink++;
 
     //1. AMbil Elemen wadah penampung 
-    let container = document.getElementById("wadah-refensi");
+    let container = document.getElementById("wadah-referensi");
 
     //2. Buat Elemen Bris wrapper baru (<div>)
     let divBaru = document.createElement("div")
     divBaru.className = "dynamic-input-row";
-    divBaru.id ="referensi-row" + jumlahLink; 
+    divBaru.id = "referensi-row-" + jumlahLink;
 
      //3. Masukan Template HTML Untuk inputan baru beserta tombol hapus 
      divBaru.innerHTML = `
@@ -60,14 +64,16 @@ function tambahInputLink(){
 
     //4. Sisipkan elemen baru ke dalam container DOM 
     container.appendChild(divBaru);
+    console.log(container);
     console.log("input link referensi ke-" + jumlahLink +" berhasil ditambahkan.");
 }
 
 // Fungsi Menghapus Baris Inputan Tertentu 
 function hapusInputLink(rowID) {
     let barisTarget = document.getElementById(rowID);
+    console.log(barisTarget);
     if (barisTarget){
         barisTarget.remove();
-        console.log("Elemen " = + rowID + "berhasil dihapus");
+        console.log("Elemen " + rowID + "berhasil dihapus");
     }
 }
